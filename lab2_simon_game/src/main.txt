@@ -1,0 +1,60 @@
+#include <Arduino.h>
+
+#define RED 0
+#define BLUE 1
+#define YELLOW 2
+#define GREEN 3
+#define UNDEFINED -1
+
+int buttonIDs[] = {2, 4, 7, 8}; // pin numbers for buttons
+const int numButtons = sizeof(buttonIDs)/sizeof(int);
+int ledIDs[] = {12, 11, 10, 9}; // pin numbers for LEDs (correspond with buttons)
+const int numLEDs = sizeof(ledIDs)/sizeof(int);
+
+void initButtons() { // initialize pin assignments for pushbuttons
+  for (int i=0; i<numButtons; i++) {
+    pinMode(buttonIDs[i], INPUT); // up to you whether to use INPUT or INPUT_PULLUP (would not need pull-up/pull-down resistor)
+  }
+}
+
+void initLEDs() {
+  for (int i=0; i<numButtons; i++) { // initialize pin assignments for LEDs
+    pinMode(ledIDs[i], OUTPUT);
+  }
+}
+
+int detectPress() { // when button is pressed, return index in buttonIDs array
+  for (int i=0; i<numButtons; i++) {
+    int buttonState = digitalRead(buttonIDs[i]);
+    if (buttonState == 1) {
+      return i;
+    }
+  }
+  return UNDEFINED; // if button not pressed
+}
+
+void setup() {
+  Serial.begin(9600); // initialize Serial
+  initButtons(); // initialize pushbuttons
+}
+
+void loop() {
+  int btnPressed = detectPress();
+  if (btnPressed != UNDEFINED) { // if a button is pressed, prints the button number
+    Serial.print("Button pressed: ");
+    Serial.println(btnPressed);
+  }
+}
+
+/*
+
+randomSeed(5);
+  Serial.println("Beginning to generate numbers");
+  for (int i=0; i<10; i++) {
+    int rnd = random(300);
+    Serial.println(rnd); 
+  }
+  Serial.println("End of generation");
+  delay(2500);
+
+*/
